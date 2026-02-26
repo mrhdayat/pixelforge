@@ -1,0 +1,124 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--forge-bg);
+  gap: 32px;
+}
+
+/* Dither background pattern */
+.loading-dither {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='8' height='8' viewBox='0 0 8 8' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' width='4' height='4' fill='%23ffffff' opacity='0.02'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23ffffff' opacity='0.02'/%3E%3C/svg%3E");
+  background-size: 8px 8px;
+  animation: pixel-flicker 2s ease-in-out infinite;
+}
+
+/* Pixel sprite — 3x3 grid of blocks */
+.loading-sprite {
+  display: grid;
+  grid-template-columns: repeat(3, 16px);
+  grid-template-rows: repeat(3, 16px);
+  gap: 3px;
+  animation: glitch-shift 0.8s steps(5) infinite;
+}
+
+.sprite-pixel {
+  width: 16px;
+  height: 16px;
+  background: var(--forge-cyan);
+  animation: pixel-flicker 1.5s ease-in-out infinite;
+}
+
+.sp1 {
+  animation-delay: 0s;
+  background: var(--forge-cyan);
+}
+
+.sp2 {
+  animation-delay: 0.1s;
+  background: var(--forge-purple);
+}
+
+.sp3 {
+  animation-delay: 0.2s;
+  background: var(--forge-cyan);
+}
+
+.sp4 {
+  animation-delay: 0.15s;
+  background: var(--forge-magenta);
+}
+
+.sp5 {
+  animation-delay: 0.05s;
+  background: var(--forge-beige);
+}
+
+.sp6 {
+  animation-delay: 0.25s;
+  background: var(--forge-magenta);
+}
+
+.sp7 {
+  animation-delay: 0.3s;
+  background: var(--forge-cyan);
+}
+
+.sp8 {
+  animation-delay: 0.2s;
+  background: var(--forge-purple);
+}
+
+.sp9 {
+  animation-delay: 0.1s;
+  background: var(--forge-cyan);
+}
+
+/* Typing text */
+.loading-text {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.loading-label {
+  font-family: var(--font-display);
+  font-size: clamp(10px, 2vw, 14px);
+  color: var(--forge-beige);
+  text-shadow: 0 0 10px var(--forge-neon-glow);
+}
+
+.loading-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 16px;
+  border-right: 3px solid var(--forge-cyan);
+  animation: typing-cursor 0.6s step-end infinite;
+}
+
+/* Progress bar */
+.loading-progress {
+  width: 200px;
+  height: 4px;
+  background: var(--forge-cyan);
+  transform-origin: left;
+  box-shadow: 0 0 12px var(--forge-neon-glow);
+}
+
+/* Scanlines over loading */
+.loading-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px);
+}

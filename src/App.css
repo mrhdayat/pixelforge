@@ -1,0 +1,15 @@
+.fade-in {
+  animation: fadeIn 0.8s var(--ease-pixel) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Base styles are in index.css */

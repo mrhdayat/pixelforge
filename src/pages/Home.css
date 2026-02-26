@@ -1,0 +1,341 @@
+/* ═══ HOME PAGE ═══ */
+
+/* ── Hero Section ── */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 1.2vw, 13px);
+  color: var(--forge-cyan);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+  opacity: 0.7;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 7vw, 100px);
+  color: var(--forge-beige);
+  line-height: 1.1;
+  margin-bottom: var(--space-lg);
+  perspective: 600px;
+}
+
+.hero-char {
+  display: inline-block;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.hero-desc {
+  font-size: clamp(13px, 1.4vw, 17px);
+  color: var(--forge-muted);
+  line-height: 1.8;
+  max-width: 500px;
+  margin: 0 auto var(--space-xl);
+}
+
+/* CTA */
+.hero-cta {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-primary {
+  background: var(--forge-cyan) !important;
+  color: var(--forge-black) !important;
+  border-color: var(--forge-cyan) !important;
+  box-shadow: 0 0 20px var(--forge-neon-glow);
+}
+
+.cta-primary:hover {
+  box-shadow: 0 0 30px var(--forge-neon-intense);
+}
+
+.cta-secondary {
+  border-color: var(--forge-muted) !important;
+  color: var(--forge-muted) !important;
+}
+
+.cta-secondary:hover {
+  border-color: var(--forge-purple) !important;
+  color: var(--forge-purple) !important;
+}
+
+/* Pixel overlay */
+.hero-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-pixel {
+  position: absolute;
+  background: var(--forge-cyan);
+  opacity: 0;
+  pointer-events: auto;
+  transition: box-shadow 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.hero-pixel:nth-child(odd) {
+  background: var(--forge-purple);
+}
+
+.hero-pixel:nth-child(3n) {
+  background: var(--forge-magenta);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.scroll-indicator span {
+  font-family: var(--font-body);
+  font-size: 9px;
+  color: var(--forge-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.scroll-pixel-arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--forge-cyan);
+  border-bottom: 2px solid var(--forge-cyan);
+  transform: rotate(45deg);
+  animation: neon-pulse 1.5s ease-in-out infinite;
+}
+
+/* ── Manifesto ── */
+.manifesto-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forge-bg-alt);
+}
+
+.manifesto-content {
+  max-width: 800px;
+  text-align: center;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 1.2vw, 13px);
+  color: var(--forge-cyan);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xl);
+}
+
+.manifesto-text {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 3vw, 36px);
+  color: var(--forge-white);
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: none;
+}
+
+.manifesto-word {
+  display: inline;
+  opacity: 0.1;
+  transition: opacity 0.1s ease;
+}
+
+/* ── Features ── */
+.features-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: var(--space-2xl);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  max-width: 1100px;
+  width: 100%;
+  padding: 0 var(--space-lg);
+}
+
+.feature-card {
+  background: var(--forge-surface);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: var(--space-xl) var(--space-lg);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s var(--ease-pixel);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+      rgba(0, 255, 255, 0.02) 0%,
+      transparent 60%);
+  pointer-events: none;
+}
+
+.feature-icon {
+  font-size: 32px;
+  display: block;
+  margin-bottom: var(--space-md);
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--forge-beige);
+  margin-bottom: var(--space-md);
+  letter-spacing: 1px;
+}
+
+.feature-desc {
+  font-size: 13px;
+  color: var(--forge-muted);
+  line-height: 1.7;
+}
+
+/* ── Marquee ── */
+.marquee-section {
+  min-height: auto;
+  padding: var(--space-xl) 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 255, 255, 0.06);
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  width: fit-content;
+  will-change: transform;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-right: var(--space-xl);
+  white-space: nowrap;
+}
+
+.marquee-content span {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2.5vw, 32px);
+  color: var(--forge-beige);
+  opacity: 0.5;
+  letter-spacing: 2px;
+}
+
+.marquee-dot {
+  color: var(--forge-cyan) !important;
+  opacity: 0.8 !important;
+  font-size: 12px !important;
+}
+
+/* ── CTA Section ── */
+.cta-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--forge-bg-alt);
+}
+
+.cta-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.cta-headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 8vw, 100px);
+  color: var(--forge-beige);
+  line-height: 1.1;
+  margin-bottom: var(--space-lg);
+}
+
+.cta-desc {
+  font-size: 16px;
+  color: var(--forge-muted);
+  margin-bottom: var(--space-xl);
+}
+
+.cta-large {
+  font-size: 12px !important;
+  padding: 16px 40px !important;
+}
+
+.cta-pixels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cta-pixel {
+  position: absolute;
+  background: var(--forge-purple);
+}
+
+.cta-pixel:nth-child(odd) {
+  background: var(--forge-cyan);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+    padding: 0 var(--space-md);
+  }
+
+  .hero-section {
+    padding: var(--space-lg) var(--space-md);
+  }
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
